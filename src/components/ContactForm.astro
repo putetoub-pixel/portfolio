@@ -1,0 +1,56 @@
+---
+---
+
+<form class="space-y-6" action="#" method="POST">
+  <div>
+    <label for="name" class="block text-sm font-medium text-text mb-2">
+      姓名
+    </label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      required
+      placeholder="你的名字"
+      class="w-full px-4 py-3 bg-surface border border-surface-border rounded-xl text-text placeholder-text-dim focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-colors duration-200"
+    />
+  </div>
+
+  <div>
+    <label for="email" class="block text-sm font-medium text-text mb-2">
+      邮箱
+    </label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      required
+      placeholder="your@email.com"
+      class="w-full px-4 py-3 bg-surface border border-surface-border rounded-xl text-text placeholder-text-dim focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-colors duration-200"
+    />
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-medium text-text mb-2">
+      消息
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      required
+      rows="6"
+      placeholder="想和我说些什么..."
+      class="w-full px-4 py-3 bg-surface border border-surface-border rounded-xl text-text placeholder-text-dim focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-colors duration-200 resize-none"
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
+  >
+    发送消息
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+    </svg>
+  </button>
+</form>

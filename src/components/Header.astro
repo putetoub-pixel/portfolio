@@ -1,0 +1,135 @@
+---
+const navLinks = [
+  { label: '首页', href: '/' },
+  { label: '作品', href: '/projects' },
+  { label: '关于', href: '/about' },
+  { label: '联系', href: '/contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <div class="container-custom">
+    <nav class="flex items-center justify-between h-16 md:h-20">
+      <a href="/" class="font-heading text-xl font-bold tracking-tight text-text hover:text-primary transition-colors">
+        Portfolio<span class="text-primary">.</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[
+                'text-sm font-medium transition-colors duration-200 relative py-1',
+                currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+                  ? 'text-primary'
+                  : 'text-text-muted hover:text-text',
+              ]}
+            >
+              {link.label}
+              {(currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))) && (
+                <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden flex flex-col gap-1.5 p-2"
+        aria-label="菜单"
+      >
+        <span class="block w-6 h-0.5 bg-text transition-all duration-300 origin-center" id="bar1"></span>
+        <span class="block w-6 h-0.5 bg-text transition-all duration-300" id="bar2"></span>
+        <span class="block w-6 h-0.5 bg-text transition-all duration-300 origin-center" id="bar3"></span>
+      </button>
+    </nav>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="md:hidden fixed inset-0 top-16 bg-background/95 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    <ul class="flex flex-col items-center justify-center h-full gap-8">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[
+              'text-2xl font-heading font-semibold transition-colors duration-200',
+              currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+                ? 'text-primary'
+                : 'text-text-muted hover:text-text',
+            ]}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style>
+  #site-header {
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  #site-header.scrolled {
+    background: rgba(10, 10, 10, 0.9);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  #mobile-menu.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  #mobile-menu-btn.active #bar1 {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  #mobile-menu-btn.active #bar2 {
+    opacity: 0;
+  }
+
+  #mobile-menu-btn.active #bar3 {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+  });
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenuBtn.classList.toggle('active');
+    mobileMenu?.classList.toggle('open');
+    document.body.style.overflow = mobileMenu?.classList.contains('open') ? 'hidden' : '';
+  });
+
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenuBtn?.classList.remove('active');
+      mobileMenu?.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>

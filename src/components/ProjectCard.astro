@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  slug: string;
+}
+
+const { title, description, image, tags, slug } = Astro.props;
+---
+
+<a
+  href={`/projects/${slug}`}
+  class="group block animate-on-scroll"
+>
+  <div class="relative overflow-hidden rounded-2xl bg-surface border border-surface-border hover:border-primary/30 transition-all duration-500">
+    <div class="aspect-[4/3] overflow-hidden bg-surface-light">
+      <div class="w-full h-full bg-gradient-to-br from-surface-light to-surface-border flex items-center justify-center transition-transform duration-700 group-hover:scale-105">
+        <svg class="w-16 h-16 text-text-dim opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="p-6">
+      <h3 class="font-heading text-lg font-semibold text-text group-hover:text-primary transition-colors duration-200">
+        {title}
+      </h3>
+      <p class="text-text-muted text-sm mt-2 line-clamp-2">
+        {description}
+      </p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        {tags.map((tag) => (
+          <span class="text-xs px-2 py-0.5 rounded-full bg-background text-text-dim border border-surface-border">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6 pointer-events-none">
+      <span class="text-sm font-medium text-primary flex items-center gap-2">
+        查看详情
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </span>
+    </div>
+  </div>
+</a>

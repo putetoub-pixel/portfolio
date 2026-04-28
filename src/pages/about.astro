@@ -1,0 +1,175 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SkillBar from '../components/SkillBar.astro';
+import Tag from '../components/Tag.astro';
+---
+
+<Layout title="关于我 - Portfolio" description="了解更多关于我的设计经历和专业技能">
+  <section class="section-padding pt-32">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-16">
+        <div class="lg:col-span-3 animate-on-scroll">
+          <SectionHeading title="关于我" subtitle="设计是一种沟通方式" />
+
+          <div class="prose prose-invert max-w-none space-y-6 text-text-muted text-lg leading-relaxed">
+            <p>
+              你好！我是一名专注于数字产品设计的 UI 设计师，拥有 6 年的行业经验。
+              我的设计理念是将复杂的问题转化为简洁、优雅且直觉的解决方案。
+            </p>
+
+            <p>
+              我的设计旅程始于对视觉艺术的热爱，逐渐发展为对用户体验设计的深入追求。
+              在过去的几年里，我有幸与多家科技公司、初创企业和知名品牌合作，
+              参与了从 0 到 1 的产品设计，也主导了成熟产品的体验优化。
+            </p>
+
+            <p>
+              我相信好的设计源于深入的理解——理解用户、理解业务、理解技术。
+              在每个项目中，我都会投入大量时间进行用户研究和数据分析，
+              确保每一个设计决策都有据可依。
+            </p>
+
+            <p>
+              工作之余，我喜欢探索新的设计趋势和技术，通过写作和分享来推动设计社区的交流。
+              我也是开源设计项目的积极贡献者，致力于让设计变得更加民主化。
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 animate-on-scroll">
+          <div class="sticky top-28">
+            <div class="w-full aspect-square rounded-3xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20 flex items-center justify-center mb-8">
+              <svg class="w-32 h-32 text-primary/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-surface border border-surface-border text-center">
+                <div class="text-2xl font-heading font-bold text-primary">6+</div>
+                <div class="text-sm text-text-muted mt-1">年经验</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-surface border border-surface-border text-center">
+                <div class="text-2xl font-heading font-bold text-primary">50+</div>
+                <div class="text-sm text-text-muted mt-1">完成项目</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-surface border border-surface-border text-center">
+                <div class="text-2xl font-heading font-bold text-primary">30+</div>
+                <div class="text-sm text-text-muted mt-1">合作客户</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-surface border border-surface-border text-center">
+                <div class="text-2xl font-heading font-bold text-primary">3</div>
+                <div class="text-sm text-text-muted mt-1">设计大奖</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-background-light">
+    <div class="container-custom">
+      <SectionHeading title="专业技能" subtitle="持续学习，不断精进" />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8 max-w-4xl">
+        <SkillBar name="UI 设计" level={95} />
+        <SkillBar name="交互设计" level={90} />
+        <SkillBar name="设计系统" level={88} />
+        <SkillBar name="用户研究" level={82} />
+        <SkillBar name="原型设计" level={92} />
+        <SkillBar name="视觉设计" level={87} />
+        <SkillBar name="信息架构" level={85} />
+        <SkillBar name="动效设计" level={78} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-custom">
+      <SectionHeading title="工作经历" subtitle="在优秀团队中成长" />
+
+      <div class="max-w-3xl">
+        <div class="relative">
+          <div class="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-surface-border"></div>
+
+          <div class="space-y-12">
+            <div class="relative pl-8 md:pl-20 animate-on-scroll">
+              <div class="absolute left-0 md:left-8 top-1.5 w-3 h-3 rounded-full bg-primary -translate-x-[5px] ring-4 ring-background"></div>
+              <div class="absolute left-0 md:left-8 top-1.5 w-3 h-3 rounded-full bg-primary/30 -translate-x-[5px] animate-ping"></div>
+              <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
+                <h3 class="font-heading text-lg font-semibold text-text">高级 UI 设计师</h3>
+                <span class="text-sm text-primary font-medium">2023 - 至今</span>
+              </div>
+              <p class="text-text-muted font-medium mb-2">某知名科技公司</p>
+              <p class="text-text-muted text-sm leading-relaxed">
+                负责核心产品的 UI 设计和设计系统建设，带领 3 人设计小组。
+                主导了多个重大项目的体验优化，帮助产品实现了关键业务指标的提升。
+              </p>
+            </div>
+
+            <div class="relative pl-8 md:pl-20 animate-on-scroll">
+              <div class="absolute left-0 md:left-8 top-1.5 w-3 h-3 rounded-full bg-surface-border -translate-x-[5px] ring-4 ring-background"></div>
+              <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
+                <h3 class="font-heading text-lg font-semibold text-text">UI/UX 设计师</h3>
+                <span class="text-sm text-text-dim font-medium">2021 - 2023</span>
+              </div>
+              <p class="text-text-muted font-medium mb-2">某互联网创业公司</p>
+              <p class="text-text-muted text-sm leading-relaxed">
+                从零搭建产品设计团队，建立了完整的设计流程和规范。
+                参与了产品从概念到上线的全过程，积累了丰富的创业公司设计经验。
+              </p>
+            </div>
+
+            <div class="relative pl-8 md:pl-20 animate-on-scroll">
+              <div class="absolute left-0 md:left-8 top-1.5 w-3 h-3 rounded-full bg-surface-border -translate-x-[5px] ring-4 ring-background"></div>
+              <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
+                <h3 class="font-heading text-lg font-semibold text-text">初级设计师</h3>
+                <span class="text-sm text-text-dim font-medium">2020 - 2021</span>
+              </div>
+              <p class="text-text-muted font-medium mb-2">某设计工作室</p>
+              <p class="text-text-muted text-sm leading-relaxed">
+                参与多个品牌和产品的视觉设计项目，快速成长并建立了扎实的设计基础。
+                在这里学会了如何与客户沟通，以及如何在商业需求与设计追求之间找到平衡。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-background-light">
+    <div class="container-custom">
+      <SectionHeading title="工具栈" subtitle="善用工具，提升效率" />
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 animate-on-scroll">
+        {[
+          { name: 'Figma', level: 'expert' },
+          { name: 'Sketch', level: 'advanced' },
+          { name: 'Adobe XD', level: 'advanced' },
+          { name: 'Photoshop', level: 'advanced' },
+          { name: 'Illustrator', level: 'advanced' },
+          { name: 'After Effects', level: 'intermediate' },
+          { name: 'Principle', level: 'advanced' },
+          { name: 'Protopie', level: 'advanced' },
+          { name: 'Framer', level: 'intermediate' },
+          { name: 'Notion', level: 'expert' },
+          { name: 'Miro', level: 'advanced' },
+          { name: 'Zeplin', level: 'advanced' },
+        ].map((tool) => (
+          <div class="flex flex-col items-center gap-3 p-6 rounded-2xl bg-surface border border-surface-border hover:border-primary/30 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-xl bg-surface-light flex items-center justify-center group-hover:bg-primary/10 transition-colors duration-300">
+              <svg class="w-6 h-6 text-text-muted group-hover:text-primary transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+              </svg>
+            </div>
+            <span class="text-sm font-medium text-text group-hover:text-primary transition-colors duration-200">{tool.name}</span>
+            <span class="text-xs text-text-dim capitalize">{tool.level}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

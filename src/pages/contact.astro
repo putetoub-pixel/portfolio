@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<Layout title="联系我 - Portfolio" description="有项目想法？让我们一起实现它">
+  <section class="section-padding pt-32 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/4 -right-32 w-96 h-96 bg-primary/5 rounded-full blur-[128px]"></div>
+      <div class="absolute bottom-1/4 -left-32 w-96 h-96 bg-primary/3 rounded-full blur-[128px]"></div>
+    </div>
+
+    <div class="container-custom relative z-10">
+      <SectionHeading
+        title="联系我"
+        subtitle="无论是项目合作还是设计交流，我都很期待与你对话"
+      />
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-16 max-w-6xl">
+        <div class="lg:col-span-3 animate-on-scroll">
+          <ContactForm />
+        </div>
+
+        <div class="lg:col-span-2 animate-on-scroll">
+          <div class="space-y-8">
+            <div>
+              <h3 class="font-heading text-lg font-semibold text-text mb-4">联系方式</h3>
+              <div class="space-y-4">
+                <a
+                  href="mailto:hello@example.com"
+                  class="flex items-center gap-4 p-4 rounded-xl bg-surface border border-surface-border hover:border-primary/30 transition-all duration-300 group"
+                >
+                  <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+                    <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm text-text-dim">邮箱</div>
+                    <div class="text-text font-medium group-hover:text-primary transition-colors duration-200">hello@example.com</div>
+                  </div>
+                </a>
+
+                <a
+                  href="https://dribbble.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-4 p-4 rounded-xl bg-surface border border-surface-border hover:border-primary/30 transition-all duration-300 group"
+                >
+                  <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c5.51 0 10-4.48 10-10S17.51 2 12 2zm6.605 4.61a8.502 8.502 0 011.93 5.314c-.281-.054-3.101-.629-5.943-.271-.065-.141-.12-.293-.184-.445a25.416 25.416 0 00-.564-1.236c3.145-1.28 4.577-3.124 4.761-3.362zM12 3.475c2.17 0 4.154.813 5.662 2.148-.152.216-1.443 1.941-4.48 3.08-1.399-2.57-2.95-4.675-3.189-5A8.687 8.687 0 0112 3.475zm-3.633.803a53.896 53.896 0 013.167 4.935c-3.992 1.063-7.517 1.04-7.896 1.04a8.581 8.581 0 014.729-5.975zM3.453 12.01v-.26c.37.01 4.512.065 8.775-1.215.245.477.477.965.694 1.453-.109.033-.228.065-.336.098-4.404 1.42-6.747 5.303-6.942 5.629a8.522 8.522 0 01-2.19-5.705zM12 20.547a8.482 8.482 0 01-5.239-1.8c.152-.315 1.888-3.656 6.703-5.337.022-.01.033-.01.054-.022a35.318 35.318 0 011.823 6.475 8.4 8.4 0 01-3.341.684zm4.761-1.465c-.086-.52-.542-3.015-1.659-6.084 2.679-.423 5.022.271 5.314.369a8.468 8.468 0 01-3.655 5.715z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm text-text-dim">Dribbble</div>
+                    <div class="text-text font-medium group-hover:text-primary transition-colors duration-200">查看我的作品</div>
+                  </div>
+                </a>
+
+                <a
+                  href="https://behance.net"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-4 p-4 rounded-xl bg-surface border border-surface-border hover:border-primary/30 transition-all duration-300 group"
+                >
+                  <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm text-text-dim">Behance</div>
+                    <div class="text-text font-medium group-hover:text-primary transition-colors duration-200">查看我的案例</div>
+                  </div>
+                </a>
+
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-4 p-4 rounded-xl bg-surface border border-surface-border hover:border-primary/30 transition-all duration-300 group"
+                >
+                  <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm text-text-dim">GitHub</div>
+                    <div class="text-text font-medium group-hover:text-primary transition-colors duration-200">开源项目</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-surface border border-surface-border">
+              <h3 class="font-heading text-lg font-semibold text-text mb-3">工作状态</h3>
+              <div class="flex items-center gap-3">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span class="text-text-muted">目前可接受新项目</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
